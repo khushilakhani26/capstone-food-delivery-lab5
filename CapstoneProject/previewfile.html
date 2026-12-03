@@ -1,0 +1,1063 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie - Food Delivery</title>
+
+    <style>
+
+    
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #292929;
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        :root {
+            --orange: #ff6848;
+            --pink: #fff0ed;
+            --yellow: #ffca64;
+            --dark: #292929;
+        }
+
+
+
+        header {
+            padding: 18px 7%;
+            background-color: white;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            color: var(--orange);
+            font-size: 30px;
+        }
+
+        .logo span {
+            color: var(--yellow);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        .nav-button {
+            background-color: var(--orange);
+            color: white;
+            padding: 10px 23px;
+            border-radius: 25px;
+        }
+
+        .nav-button:hover {
+            background-color: #e84d30;
+    }
+
+        .hero {
+            background: linear-gradient(120deg, #fff0ed, #fff5d9);
+            padding: 65px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            animation: fadeIn 1s ease;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .small-heading {
+            color: var(--orange);
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h2 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .main-button {
+            display: inline-block;
+            background-color: var(--orange);
+            color: white;
+            padding: 13px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.25s ease;
+        }
+
+        .main-button:hover {
+            background-color: #e84d30;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            flex: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 25px;
+        }
+
+
+    
+
+        .search-section {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .search-section form {
+            width: 85%;
+            display: flex;
+            gap: 15px;
+            padding: 18px;
+            background-color: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+            border-radius: 12px;
+        }
+
+        .search-section input,
+        .search-section select {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        .search-section button {
+            background-color: var(--orange);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 7px;
+        }
+
+
+        .section-padding {
+            padding: 65px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading p {
+            color: var(--orange);
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            margin-top: 5px;
+        }
+
+        .categories {
+            background-color: #fffaf4;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            background-color: white;
+            padding: 25px 10px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.25s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .category-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            color: #666;
+            font-size: 12px;
+        }
+
+
+
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .restaurant-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+            transition: all 0.25s ease;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .restaurant-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .restaurant-info {
+            padding: 18px;
+        }
+
+        .restaurant-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .restaurant-bottom {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-size: 12px;
+        }
+
+        .rating {
+            color: #e7a500;
+            font-weight: bold;
+        }
+
+
+        .offers {
+            background-color: #fff0ed;
+        }
+
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .offer-card {
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.25s ease;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .offer-one {
+            background-color: #ffe1d7;
+        }
+
+        .offer-two {
+            background-color: #fff0c8;
+        }
+
+        .offer-three {
+            background-color: #e4eaff;
+        }
+
+        .offer-card span {
+            font-size: 35px;
+        }
+
+        .offer-card h3 {
+            font-size: 23px;
+            margin: 10px 0;
+        }
+
+        .offer-card p {
+            color: #666;
+            margin-bottom: 18px;
+        }
+
+        .offer-card a {
+            color: var(--orange);
+            font-weight: bold;
+        }
+
+
+    
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .review-card {
+            background-color: #fff0ed;
+            padding: 28px;
+            text-align: center;
+            border-radius: 15px;
+            transition: all 0.25s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .review-icon {
+            font-size: 38px;
+        }
+
+        .stars {
+            color: #ffb900;
+            margin: 8px 0;
+        }
+
+        .review-card p:last-child {
+            color: #666;
+            font-size: 14px;
+        }
+
+
+        
+
+        .contact {
+            background-color: #fffaf4;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        }
+
+        .contact-form label {
+            font-weight: bold;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+        }
+
+        .contact-form button {
+            background-color: var(--orange);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .contact-form button:hover {
+            background-color: #e84d30;
+        }
+
+
+
+        footer {
+            background-color: #292929;
+            color: white;
+            padding: 45px 8% 15px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding-bottom: 30px;
+        }
+
+        .footer-logo {
+            color: var(--orange);
+            font-size: 28px;
+        }
+
+        .footer-logo span {
+            color: var(--yellow);
+        }
+
+        .footer-content h3 {
+            margin-bottom: 12px;
+        }
+
+        .footer-content p,
+        .footer-content li {
+            color: #ccc;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .footer-content ul {
+            list-style: none;
+        }
+
+        .footer-content a:hover {
+            color: var(--yellow);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #555;
+            padding-top: 18px;
+            color: #ccc;
+            font-size: 13px;
+        }
+
+
+        
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        
+
+        @media (max-width: 1024px) {
+
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .restaurant-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-content h2 {
+                font-size: 38px;
+            }
+
+        }
+
+
+    
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 45px 6%;
+            }
+
+            .hero-content h2 {
+                font-size: 35px;
+            }
+
+            .hero-image img {
+                height: 250px;
+            }
+
+            .search-section form {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .restaurant-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .review-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-padding {
+                padding: 45px 6%;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+
+        }
+
+
+        
+
+        @media (max-width: 480px) {
+
+            .nav-links {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content h2 {
+                font-size: 29px;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .restaurant-card img {
+                height: 200px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    
+
+    <header>
+
+        <nav class="navbar">
+
+            <h1 class="logo">Foodie<span>.</span></h1>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#restaurants">Restaurants</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#restaurants" class="nav-button">Order Now</a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+    
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="small-heading">WELCOME TO FOODIE</p>
+
+                <h2>
+                    Delicious Food,<br>
+                    Delivered To You!
+                </h2>
+
+                <p>
+                    Discover the best restaurants around you.
+                    Enjoy your favourite meals, freshly prepared
+                    and delivered right to your doorstep.
+                </p>
+
+                <a href="#restaurants" class="main-button">
+                    Explore Restaurants
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
+                    alt="Fresh food bowl">
+
+            </div>
+
+        </section>
+
+
+        
+
+        <section class="search-section">
+
+            <form>
+
+                <input type="text"
+                    placeholder="Enter your location">
+
+                <select>
+                    <option>All Categories</option>
+                    <option>Pizza</option>
+                    <option>Burgers</option>
+                    <option>Indian</option>
+                    <option>Chinese</option>
+                </select>
+
+                <button type="button">Search</button>
+
+            </form>
+
+        </section>
+
+
+    
+
+        <section class="categories section-padding"
+            id="categories">
+
+            <div class="section-heading">
+
+                <p>EXPLORE FOOD</p>
+                <h2>Browse By Category</h2>
+
+            </div>
+
+            <div class="category-grid">
+
+                <article class="category-card">
+                    <div class="category-icon">🍕</div>
+                    <h3>Pizza</h3>
+                    <p>Cheesy and delicious</p>
+                </article>
+
+                <article class="category-card">
+                    <div class="category-icon">🍔</div>
+                    <h3>Burgers</h3>
+                    <p>Fresh and juicy</p>
+                </article>
+
+                <article class="category-card">
+                    <div class="category-icon">🍣</div>
+                    <h3>Sushi</h3>
+                    <p>Fresh Japanese food</p>
+                </article>
+
+                <article class="category-card">
+                    <div class="category-icon">🍛</div>
+                    <h3>Indian</h3>
+                    <p>Rich Indian flavours</p>
+                </article>
+
+                <article class="category-card">
+                    <div class="category-icon">🥡</div>
+                    <h3>Chinese</h3>
+                    <p>Delicious Asian food</p>
+                </article>
+
+                <article class="category-card">
+                    <div class="category-icon">🍰</div>
+                    <h3>Desserts</h3>
+                    <p>Sweet treats for you</p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+
+        <section class="restaurants section-padding"
+            id="restaurants">
+
+            <div class="section-heading">
+
+                <p>OUR TOP PICKS</p>
+                <h2>Featured Restaurants</h2>
+
+            </div>
+
+            <div class="restaurant-grid">
+
+                <article class="restaurant-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600"
+                        alt="Fresh pizza">
+
+                    <div class="restaurant-info">
+
+                        <h3>Pizza Palace</h3>
+                        <p>Italian • Pizza</p>
+
+                        <div class="restaurant-bottom">
+                            <span class="rating">⭐ 4.8</span>
+                            <span>₹250 for two</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="restaurant-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+                        alt="Delicious burger">
+
+                    <div class="restaurant-info">
+
+                        <h3>Burger Hub</h3>
+                        <p>American • Burgers</p>
+
+                        <div class="restaurant-bottom">
+                            <span class="rating">⭐ 4.6</span>
+                            <span>₹300 for two</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="restaurant-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600"
+                        alt="Fresh sushi">
+
+                    <div class="restaurant-info">
+
+                        <h3>Sushi World</h3>
+                        <p>Japanese • Sushi</p>
+
+                        <div class="restaurant-bottom">
+                            <span class="rating">⭐ 4.7</span>
+                            <span>₹400 for two</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="restaurant-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600"
+                        alt="Indian food">
+
+                    <div class="restaurant-info">
+
+                        <h3>Spice Route</h3>
+                        <p>Indian • Curry</p>
+
+                        <div class="restaurant-bottom">
+                            <span class="rating">⭐ 4.9</span>
+                            <span>₹350 for two</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+    
+
+        <section class="offers section-padding"
+            id="offers">
+
+            <div class="section-heading">
+
+                <p>DEALS YOU WILL LOVE</p>
+                <h2>Special Offers</h2>
+
+            </div>
+
+            <div class="offer-grid">
+
+                <article class="offer-card offer-one">
+
+                    <span>🎉</span>
+                    <h3>30% OFF</h3>
+
+                    <p>
+                        On your first order.
+                        Enjoy delicious food at amazing prices!
+                    </p>
+
+                    <a href="#restaurants">Explore Now →</a>
+
+                </article>
+
+
+                <article class="offer-card offer-two">
+
+                    <span>🚴</span>
+                    <h3>FREE DELIVERY</h3>
+
+                    <p>
+                        Enjoy free delivery on orders above ₹499.
+                    </p>
+
+                    <a href="#restaurants">Order Now →</a>
+
+                </article>
+
+
+                <article class="offer-card offer-three">
+
+                    <span>🍔</span>
+                    <h3>BUY 1 GET 1</h3>
+
+                    <p>
+                        Get an extra burger with selected orders
+                        every Friday.
+                    </p>
+
+                    <a href="#restaurants">Grab Offer →</a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        
+
+        <section class="testimonials section-padding">
+
+            <div class="section-heading">
+
+                <p>HAPPY CUSTOMERS</p>
+                <h2>What Our Customers Say</h2>
+
+            </div>
+
+            <div class="review-grid">
+
+                <article class="review-card">
+
+                    <div class="review-icon">👩🏻</div>
+
+                    <h3>Sarah M.</h3>
+
+                    <p class="stars">★★★★★</p>
+
+                    <p>
+                        "Foodie makes ordering food so easy!
+                        The delivery is always on time and
+                        the food is delicious."
+                    </p>
+
+                </article>
+
+
+                <article class="review-card">
+
+                    <div class="review-icon">👨🏻</div>
+
+                    <h3>James L.</h3>
+
+                    <p class="stars">★★★★★</p>
+
+                    <p>
+                        "Great selection of restaurants and
+                        amazing offers. Highly recommended
+                        to all food lovers!"
+                    </p>
+
+                </article>
+
+
+                <article class="review-card">
+
+                    <div class="review-icon">👩🏼</div>
+
+                    <h3>Priya S.</h3>
+
+                    <p class="stars">★★★★★</p>
+
+                    <p>
+                        "The website is super user-friendly
+                        and the customer support is fantastic.
+                        Love Foodie!"
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+    
+
+        <section class="contact section-padding"
+            id="contact">
+
+            <div class="section-heading">
+
+                <p>GET IN TOUCH</p>
+                <h2>Contact Us</h2>
+
+            </div>
+
+            <form class="contact-form">
+
+                <label for="name">Your Name</label>
+
+                <input type="text" id="name"
+                    placeholder="Enter your name" required>
+
+
+                <label for="email">Email Address</label>
+
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+
+
+                <label for="message">Your Message</label>
+
+                <textarea id="message"
+                    placeholder="Write your message here"
+                    rows="5" required></textarea>
+
+
+                <button type="submit">Send Message</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+
+                <h2 class="footer-logo">
+                    Foodie<span>.</span>
+                </h2>
+
+                <p>Your favourite food, delivered fresh.</p>
+
+            </div>
+
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#restaurants">Restaurants</a></li>
+                    <li><a href="#offers">Offers</a></li>
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h3>Contact</h3>
+
+                <p>Email: hello@foodie.com</p>
+                <p>Phone: +91 98765 43210</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            <p>© 2026 Foodie. All Rights Reserved.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
